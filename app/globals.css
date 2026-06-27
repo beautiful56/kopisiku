@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Kopi Siku brand tokens mapped to shadcn CSS variables (HSL) */
+    --background: 36 50% 99%; /* #FFFDF9 */
+    --foreground: 0 0% 18%; /* #2D2D2D */
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 18%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 18%;
+
+    --primary: 25 43% 39%; /* #8B5E3C Coffee Brown */
+    --primary-foreground: 36 50% 99%;
+
+    --secondary: 32 42% 62%; /* #C89F72 Latte */
+    --secondary-foreground: 25 43% 20%;
+
+    --muted: 33 29% 95%; /* #F8F4EF */
+    --muted-foreground: 0 0% 43%; /* #6D6D6D */
+
+    --accent: 36 64% 76%; /* #E8C89C Cream */
+    --accent-foreground: 25 43% 20%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 30 18% 91%; /* #ECE7E2 */
+    --input: 30 18% 91%;
+    --ring: 25 43% 39%;
+
+    --radius: 0.9rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  ::selection {
+    background-color: rgba(200, 159, 114, 0.35);
+    color: #4a3120;
+  }
+}
+
+@layer utilities {
+  .container-px {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Aurora background helper gradients (warm coffee palette) */
+  .aurora-gradient-warm {
+    background-image:
+      repeating-linear-gradient(
+        100deg,
+        #fff 0%,
+        #fff 7%,
+        rgba(255, 253, 249, 0.85) 10%,
+        rgba(232, 200, 156, 0.35) 12%,
+        rgba(200, 159, 114, 0.28) 16%,
+        rgba(255, 253, 249, 0.9) 22%
+      ),
+      repeating-linear-gradient(
+        100deg,
+        rgba(232, 200, 156, 0.5) 10%,
+        rgba(200, 159, 114, 0.35) 25%,
+        rgba(139, 94, 60, 0.18) 40%
+      );
+    background-size: 300%, 200%;
+    background-position: 50% 50%, 50% 50%;
+  }
+
+  /* Subtle grain texture for premium feel */
+  .bg-grain {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.45'/%3E%3C/svg%3E");
+  }
+
+  .mask-fade-b {
+    -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Custom scrollbar for the whole page */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #f8f4ef;
+}
+::-webkit-scrollbar-thumb {
+  background: #c89f72;
+  border-radius: 999px;
+  border: 2px solid #f8f4ef;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #a36d45;
+}

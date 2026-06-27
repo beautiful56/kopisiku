@@ -1,0 +1,31 @@
+export const siteConfig = {
+  name: "Kopi Siku",
+  tagline: "Every Cup Has A Story.",
+  description:
+    "Premium coffee shop in Bekasi serving specialty coffee, signature drinks, and a cozy atmosphere.",
+  url: "https://kopisiku.id",
+  ogImage: "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1200&q=80",
+  established: "2020",
+  rating: 4.7,
+  reviewCount: 207,
+  startingPrice: 15000,
+  orderUrl: "https://wa.me/6281234567890",
+  mapsUrl: "https://maps.google.com/?q=Jl.+Bintang+Raya+No.+A117+Jaka+Setia+Bekasi+Selatan",
+  instagramUrl: "https://instagram.com/kopisiku",
+  instagramHandle: "@kopisiku",
+  whatsapp: "+62 812-3456-7890",
+  address: {
+    line1: "Jl. Bintang Raya No. A117",
+    line2: "Jaka Setia, Bekasi Selatan",
+    city: "Bekasi, Jawa Barat",
+    hours: "Everyday · 10.00 – 22.00",
+  },
+  nav: [
+    { label: "Home", href: "#home" },
+    { label: "About", href: "#about" },
+    { label: "Menu", href: "#menu" },
+    { label: "Gallery", href: "#gallery" },
+    { label: "Location", href: "#location" },
+    { label: "Contact", href: "#contact" },
+  ],
+} as const;
